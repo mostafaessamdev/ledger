@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger — quotes and invoices</title>
+<meta name="description" content="Fill in the details and get a clean, printable quote or invoice. Runs entirely in the browser.">
+<meta name="theme-color" content="#05070c">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080f'/%3E%3Cpath d='M10 8h9l4 4v12H10z' fill='none' stroke='%2300d5ff' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M13 15h6M13 19h4' stroke='%2300d5ff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./">
+    <span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l5 5v13H6z" stroke="#00d5ff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 11h7M9 15h5" stroke="#00d5ff" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    <span class="btext"><b>Ledger</b><span>Quotes &amp; invoices</span></span>
+  </a>
+  <div class="top-actions">
+    <span class="tag"><i></i>Demo · sample data</span>
+    <button class="btn" id="sampleBtn" type="button">Load sample</button>
+    <button class="btn" id="resetBtn" type="button">Clear</button>
+    <button class="btn primary" id="printBtn" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 9V4h10v5M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>
+      Print / PDF
+    </button>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="editor" aria-label="Invoice details">
+    <div class="block">
+      <div class="block-head"><h2>Document</h2></div>
+      <div class="row">
+        <label class="field"><span>Type</span>
+          <select id="docType"><option value="invoice">Invoice</option><option value="quote">Quote</option></select>
+        </label>
+        <label class="field"><span>Number</span><input id="docNo" value="INV-2026-014" autocomplete="off"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Issued</span><input id="docDate" type="date" value="2026-12-16"></label>
+        <label class="field"><span>Due</span><input id="docDue" type="date" value="2027-01-15"></label>
+      </div>
+      <label class="field"><span>Currency</span>
+        <select id="currency"><option value="USD">USD — US dollar</option><option value="EUR">EUR — euro</option><option value="EGP">EGP — Egyptian pound</option><option value="GBP">GBP — pound sterling</option></select>
+      </label>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>From</h2></div>
+      <label class="field"><span>Business name</span><input id="bizName" placeholder="Your studio or name" autocomplete="off"></label>
+      <label class="field"><span>Details</span><textarea id="bizDetails" rows="3" placeholder="Address, email, phone"></textarea></label>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>Bill to</h2></div>
+      <label class="field"><span>Client name</span><input id="cliName" placeholder="Client or company" autocomplete="off"></label>
+      <label class="field"><span>Details</span><textarea id="cliDetails" rows="3" placeholder="Address, email"></textarea></label>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>Line items</h2><button class="btn small" id="addItem" type="button">+ Add line</button></div>
+      <div id="items" class="items"></div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2>Totals</h2></div>
+      <div class="row">
+        <label class="field"><span>Tax %</span><input id="tax" type="number" min="0" max="100" step="0.5" value="0"></label>
+        <label class="field"><span>Discount %</span><input id="discount" type="number" min="0" max="100" step="0.5" value="0"></label>
+      </div>
+      <label class="field"><span>Notes</span><textarea id="notes" rows="2" placeholder="Payment terms, thank-you note"></textarea></label>
+    </div>
+  </section>
+
+  <section class="preview-wrap" aria-label="Document preview">
+    <div class="preview-bar"><span>Live preview</span><span class="muted" id="status">Saved locally</span></div>
+    <div class="paper" id="paper" aria-live="polite"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
