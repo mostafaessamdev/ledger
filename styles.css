@@ -95,6 +95,9 @@ table.doc .mono{font-family:var(--mono);font-size:12px}
   .row{grid-template-columns:1fr}
   .item{grid-template-columns:1fr 52px 74px 24px}
   .doc-title{font-size:24px}
+  table.doc{font-size:11.5px}
+  table.doc th:nth-child(3),table.doc td:nth-child(3){display:none}
+  table.doc th,table.doc td{padding-right:8px}
   .parties{grid-template-columns:1fr;gap:12px}
 }
 @media print{
